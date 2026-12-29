@@ -13,6 +13,16 @@ import org.junit.jupiter.api.io.TempDir;
 
 public class Test262StatsTest {
 
+    private static final String HEADER =
+            "| Group | Total | Passing | Failing | Passing % |\n" + "|---|---:|---:|---:|---:|\n";
+
+    @Test
+    public void printsTotalWithoutGroups(@TempDir Path dir) {
+        assertEquals(
+                HEADER + "| **Total** | 0 | 0 | 0 | 0.0% |\n",
+                Test262Stats.table(Test262Properties.parse("{}"), dir));
+    }
+
     private static void touch(Path dir, String... files) throws Exception {
         for (String f : files) {
             Path p = dir.resolve(f);
@@ -37,8 +47,7 @@ public class Test262StatsTest {
                                 + "}}");
 
         assertEquals(
-                "| Group | Total | Passing | Failing | Passing % |\n"
-                        + "|---|---:|---:|---:|---:|\n"
+                HEADER
                         + "| a | 4 | 1 | 3 | 25.0% |\n"
                         + "| b | 2 | 0 | 2 | 0.0% |\n"
                         + "| c | 2 | 2 | 0 | 100.0% |\n"
